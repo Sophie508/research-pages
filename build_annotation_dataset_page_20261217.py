@@ -58,7 +58,7 @@ def row(y, sel):
     m = media.get(str(y['claim_id'])) or {'items': [], 'note': ''}
     return dict(id=y['claim_id'], claim=y['claim'], lang=y['language'], date=str(y.get('claim_date') or '')[:10], mod=MOD[y['modality']],
                 pred=y.get('pred_label') or '', gold=y.get('veracity_label') or '', art=y['article_url'], pub=y.get('publisher') or '',
-                img='', orig=y.get('veritas_claim') or '', veritas=VERITAS + str(y['claim_id']) if y.get('in_veritas') else '',
+                img='', orig=y.get('claim_title_form') or y.get('veritas_claim') or '', veritas=VERITAS + str(y['claim_id']) if y.get('in_veritas') else '',
                 basis=y.get('language_basis') or 'original_claim', source=y.get('source_batch') or y.get('origin') or '', est=bool(y.get('modality_estimated')),
                 ev=ev, tier=TIERS[y['language']], sel=sel, script=y.get('script') or '', media=m['items'], mnote=m.get('note') or '')
 rows = [row(y, True) for y in sel_recs] + [row(y, False) for y in res_recs]
